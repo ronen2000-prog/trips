@@ -18,6 +18,10 @@ header{padding:12px 16px 4px} h1{margin:0;font-size:20px} header p{margin:4px 0 
 #mapwrap.fs #map{flex:1;height:auto;min-height:0}
 .fsbtn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;background:#fff;color:#1f2937;border:0;font-size:20px;line-height:1;cursor:pointer;padding:0}
 .lf-icon{background:none!important;border:none!important}
+.region{direction:rtl;white-space:nowrap;font-size:17px;font-weight:800;color:#7f1d1d;background:rgba(255,255,255,.85);border:2px solid #7f1d1d;border-radius:10px;padding:2px 10px;box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+#map.lowzoom .place-marker .label{display:none}
+.jump{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 8px;align-items:center} .jump .lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.jb{border:1px solid #7f1d1d;background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
 .place-marker{display:flex;align-items:center;gap:6px;cursor:pointer}
 .place-marker .dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;flex:0 0 auto;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .place-marker .label{direction:rtl;background:var(--surface);color:var(--ink);padding:3px 8px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:700;white-space:pre-line;text-align:center;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.2)}
@@ -33,9 +37,9 @@ main{padding:8px 16px 40px;max-width:1100px;margin:0 auto} h2{font-size:18px;mar
 ul{padding-inline-start:20px;font-size:14px;line-height:1.65} .note{color:var(--muted);font-size:12.5px} main a{color:#0d9488}
 </style></head><body>
 <header><h1>פוקט, פי פי, קראבי וקוסמוי, ינואר 2027: מפה ומסלול</h1>
-<p>119 נקודות שאומתו מול Google (נבדק 10.12.2026). אטרקציות: מעל 4.0 ולפחות 100 ביקורות, או 4.7 ומעלה ולפחות 30. מסעדות: 4.5 ומעלה ולפחות 100 ביקורות. מזחים ובתי חב"ד מסומנים גם בלי סף. לחיצה על נקודה פותחת פרטים, לחיצה נוספת סוגרת. הכפתור ⛶ פותח מסך מלא.</p></header>
+<p>119 נקודות שאומתו מול Google (נבדק 10.12.2026). אטרקציות: מעל 4.0 ולפחות 100 ביקורות, או 4.7 ומעלה ולפחות 30. מסעדות: 4.5 ומעלה ולפחות 100 ביקורות. מזחים ובתי חב"ד מסומנים גם בלי סף. לחיצה על נקודה פותחת פרטים, לחיצה נוספת סוגרת. כפתורי "קפיצה לאזור" מתקרבים לכל אזור, ושמות הנקודות מופיעים כשמתקרבים. הכפתור ⛶ פותח מסך מלא.</p></header>
 <div id="mapwrap"><div class="hint">לסינון, הקלק על הנקודות במקרא. לחיצה מסתירה או מחזירה קטגוריה, ו"הכל" מסתיר או מחזיר את כולן</div>
-<div class="legend"><button class="lg all on" data-all="1"><span style="background:conic-gradient(#0d9488,#0284c7,#ea580c,#7c3aed,#dc2626,#db2777,#65a30d,#ca8a04)"></span>הכל</button><button class="lg on" data-cat="beach"><span style="background:#0d9488"></span>חופים (32)</button><button class="lg on" data-cat="water"><span style="background:#0284c7"></span>מפלים ואגמים (11)</button><button class="lg on" data-cat="view"><span style="background:#ea580c"></span>תצפיות (11)</button><button class="lg on" data-cat="culture"><span style="background:#7c3aed"></span>מקדשים ותרבות (16)</button><button class="lg on" data-cat="boat"><span style="background:#dc2626"></span>שייט, איים ומזחים (22)</button><button class="lg on" data-cat="market"><span style="background:#db2777"></span>שווקים (7)</button><button class="lg on" data-cat="food"><span style="background:#65a30d"></span>מסעדות (18)</button><button class="lg on" data-cat="chabad"><span style="background:#ca8a04"></span>בתי חב"ד (2)</button></div><div id="map"></div></div>
+<div class="legend"><button class="lg all on" data-all="1"><span style="background:conic-gradient(#0d9488,#0284c7,#ea580c,#7c3aed,#dc2626,#db2777,#65a30d,#ca8a04)"></span>הכל</button><button class="lg on" data-cat="beach"><span style="background:#0d9488"></span>חופים (32)</button><button class="lg on" data-cat="water"><span style="background:#0284c7"></span>מפלים ואגמים (11)</button><button class="lg on" data-cat="view"><span style="background:#ea580c"></span>תצפיות (11)</button><button class="lg on" data-cat="culture"><span style="background:#7c3aed"></span>מקדשים ותרבות (16)</button><button class="lg on" data-cat="boat"><span style="background:#dc2626"></span>שייט, איים ומזחים (22)</button><button class="lg on" data-cat="market"><span style="background:#db2777"></span>שווקים (7)</button><button class="lg on" data-cat="food"><span style="background:#65a30d"></span>מסעדות (18)</button><button class="lg on" data-cat="chabad"><span style="background:#ca8a04"></span>בתי חב"ד (2)</button></div><div class="jump"><span class="lbl">קפיצה לאזור:</span><button class="jb" data-r="all">כל הטיול</button><button class="jb" data-r="פוקט">פוקט</button><button class="jb" data-r="פי פי">פי פי</button><button class="jb" data-r="קראבי">קראבי וריילי</button><button class="jb" data-r="קאו סוק">קאו סוק</button><button class="jb" data-r="קוסמוי">קוסמוי</button><button class="jb" data-r="קו פנגן">קו פנגן</button><button class="jb" data-r="קו טאו">קו טאו</button></div><div id="map"></div></div>
 <main>
 <h2>התשובה הקצרה</h2>
 <ul>
@@ -117,6 +121,18 @@ function applyCats(){map.closePopup();var on={};CATB.forEach(function(b){on[b.ge
   ALLB.classList.toggle('on',CATB.every(function(b){return b.classList.contains('on');}));}
 CATB.forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on');applyCats();});});
 ALLB.addEventListener('click',function(){var allOn=CATB.every(function(b){return b.classList.contains('on');});CATB.forEach(function(b){b.classList.toggle('on',!allOn);});applyCats();});
+
+var REG={'פוקט':['פוקט','קו האה','מפרץ פאנגנגה',"קו ראצ'ה"],'פי פי':['קו פי פי'],'קראבי':['קראבי','ריילי'],'קאו סוק':['קאו סוק (יבשת)'],'קוסמוי':['קוסמוי','פארק אנג תונג'],'קו פנגן':['קו פנגן'],'קו טאו':['קו טאו']};
+var NAMES={'פוקט':'פוקט','פי פי':'פי פי','קראבי':'קראבי וריילי','קאו סוק':'קאו סוק','קוסמוי':'קוסמוי','קו פנגן':'קו פנגן','קו טאו':'קו טאו'};
+function regPts(r){return points.filter(function(p){return REG[r].indexOf(p[6].isl)>=0;});}
+Object.keys(REG).forEach(function(r){var ps=regPts(r);if(!ps.length)return;var la=0,lo=0;ps.forEach(function(p){la+=p[2];lo+=p[3];});la/=ps.length;lo/=ps.length;
+  var off={'פוקט':[0,-0.25],'פי פי':[-0.08,0.12],'קראבי':[0.12,0.1],'קאו סוק':[0.08,0],'קוסמוי':[-0.12,0.18],'קו פנגן':[0.06,0.12],'קו טאו':[0.06,0.1]}[r]||[0,0];
+  L.marker([la+off[0],lo+off[1]],{interactive:false,zIndexOffset:20000,icon:L.divIcon({className:'lf-icon',html:'<div class="region">'+NAMES[r]+'</div>',iconSize:null,iconAnchor:[30,12]})}).addTo(map);});
+function lz(){document.getElementById('map').classList.toggle('lowzoom',map.getZoom()<10);} map.on('zoomend',lz); lz();
+[].slice.call(document.querySelectorAll('.jb')).forEach(function(b){b.addEventListener('click',function(){var r=b.getAttribute('data-r');var ps=r==='all'?points:regPts(r);
+  var la=ps.map(function(p){return p[2];}),lo=ps.map(function(p){return p[3];});map.closePopup();
+  map.fitBounds([[Math.min.apply(null,la),Math.min.apply(null,lo)],[Math.max.apply(null,la),Math.max.apply(null,lo)]],{padding:[30,30],maxZoom:13});
+  document.getElementById('map').scrollIntoView({behavior:'smooth',block:'start'});});});
 var wrap=document.getElementById('mapwrap'),fsBtn;
 function setFs(on){wrap.classList.toggle('fs',on);document.body.style.overflow=on?'hidden':'';
   fsBtn.textContent=on?'\u2715':'\u26F6';fsBtn.title=on?'יציאה ממסך מלא':'מסך מלא';fsBtn.setAttribute('aria-label',fsBtn.title);
